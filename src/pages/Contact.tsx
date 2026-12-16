@@ -1,28 +1,31 @@
-import { useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { useEmailForm } from '../lib/sendForm'
 import PageHero from '../components/PageHero'
 import ContactForms from '../components/ContactForms'
 import { FormCard, PillField, fieldIcons, pillInputClass } from '../components/PillField'
 import { Button, Container, Eyebrow, SectionHeading } from '../components/ui'
-import { bibleStudy, location, sundayGathering } from '../content/site'
+import { address, bibleStudy, contactEmail, mapUrl, sundayGathering } from '../content/site'
+
+const statusText = {
+  idle: '',
+  sending: 'Sending…',
+  sent: 'Thank you for reaching out. Your message has been submitted. A member of the PGC team will respond as soon as possible.',
+  error: `Sorry, your message couldn’t be sent. Please try again, or email us at ${contactEmail}.`,
+}
 
 function GetInTouchForm() {
-  const [sent, setSent] = useState(false)
-
-  // No backend is wired up yet; this just confirms locally.
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    setSent(true)
-  }
+  // Links like "Join Team" pass ?subject=… so the form opens already filled in.
+  const [params] = useSearchParams()
+  const subject = params.get('subject') ?? ''
+  const { status, onSubmit } = useEmailForm((form) => `Website message: ${new FormData(form).get('subject') ?? ''}`)
 
   return (
     <div id="contact-form" className="scroll-mt-[80px]">
       <FormCard
-        onSubmit={submit}
+        onSubmit={onSubmit}
+        busy={status === 'sending'}
         button="Send Message"
-        status={
-          sent &&
-          'Thank you for reaching out. Your message has been submitted. A member of the PGC team will respond as soon as possible.'
-        }
+        status={statusText[status]}
         className="md:pt-[32px]"
       >
         <PillField label="Full name" icon={fieldIcons.user}>
@@ -35,7 +38,14 @@ function GetInTouchForm() {
           <input type="tel" name="phone" placeholder="Input phone number" className={pillInputClass} />
         </PillField>
         <PillField label="Subject">
-          <input required name="subject" placeholder="e.g. Planning a visit, prayer, serving" className={pillInputClass} />
+          <input
+            required
+            key={subject}
+            name="subject"
+            defaultValue={subject}
+            placeholder="e.g. Planning a visit, prayer, serving"
+            className={pillInputClass}
+          />
         </PillField>
         <PillField label="Your message" multiline>
           <textarea required name="message" placeholder="Type in your message" className={`${pillInputClass} resize-none`} />
@@ -103,9 +113,18 @@ export default function Contact() {
                 know you’re coming.
               </p>
               <ul className="mt-6 space-y-2 font-mono text-[9px] uppercase tracking-[0.16em] text-cream/80">
-                <li>{location}</li>
+                <li>
+                  <a href={mapUrl} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                    {address}
+                  </a>
+                </li>
                 <li>{sundayGathering}</li>
                 <li>{bibleStudy}</li>
+                <li className="normal-case tracking-normal">
+                  <a href={`mailto:${contactEmail}`} className="font-sans text-[11px] hover:underline">
+                    {contactEmail}
+                  </a>
+                </li>
               </ul>
             </div>
             <Button href="#contact-form" variant="peach" className="mt-8 px-5 py-3 text-[10px] md:mt-0">

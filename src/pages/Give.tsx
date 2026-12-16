@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import ContactForms from '../components/ContactForms'
 import { Container, Eyebrow, SectionHeading } from '../components/ui'
-import AccountDetails from '../components/give/AccountDetails'
-import GiveForm from '../components/give/GiveForm'
+import GivingMethods from '../components/give/GivingMethods'
 import GiftImpact from '../components/give/GiftImpact'
 
 export default function Give() {
@@ -43,9 +42,8 @@ export default function Give() {
             </div>
           </div>
 
-          <div className="mt-[44px] md:mt-[78px] md:grid md:grid-cols-[1fr_493px] md:items-start">
-            <AccountDetails />
-            <GiveForm />
+          <div className="mt-[44px] md:mt-[78px]">
+            <GivingMethods />
           </div>
         </Container>
       </section>

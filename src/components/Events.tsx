@@ -4,7 +4,7 @@ import { Container, Eyebrow, SectionHeading } from './ui'
 
 const withTime = (day: string, time: string | null) => (time ? `${day} · ${time}` : day)
 
-// TODO(PGC): confirm the day and time for PGC URI Fellowship and Dwell.
+// TODO(PGC): times for PGC URI Fellowship and Dwell are still to come.
 const events = [
   {
     when: withTime('Every Sunday', times.sunday),
@@ -20,13 +20,13 @@ const events = [
     highlight: true,
   },
   {
-    when: 'Schedule coming soon',
+    when: 'Third Saturday monthly',
     title: 'PGC URI Fellowship',
-    body: 'A space for women at PGC to grow in faith and build meaningful relationships.',
+    body: 'A space for women at PGC to grow in faith and build meaningful relationships. Dates may change.',
     to: '/contact',
   },
   {
-    when: 'Schedule coming soon',
+    when: 'Last Friday monthly',
     title: 'Dwell (Vigil)',
     body: 'A gathering for prayer and seeking God together.',
     to: '/contact',

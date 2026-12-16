@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { bibleStudy, location, sundayGathering } from '../content/site'
+import { address, bibleStudy, contactEmail, mapUrl, socials, sundayGathering } from '../content/site'
 import { Container, Pill } from './ui'
 
-type FooterLink = { label: string; to?: string }
+type FooterLink = { label: string; to?: string; href?: string }
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
@@ -26,11 +26,14 @@ const columns: { title: string; links: FooterLink[] }[] = [
   },
   {
     title: 'Visit',
-    links: [{ label: location }, { label: sundayGathering }, { label: bibleStudy }],
+    links: [
+      { label: address, href: mapUrl },
+      { label: sundayGathering },
+      { label: bibleStudy },
+      { label: contactEmail, href: `mailto:${contactEmail}` },
+    ],
   },
 ]
-
-const socials = ['Instagram', 'YouTube', 'TikTok']
 
 const linkClass = 'text-[11px] text-cream/50 md:text-[9px]'
 
@@ -61,6 +64,14 @@ export default function Footer() {
                         <Link to={l.to} className={`${linkClass} transition-colors hover:text-cream`}>
                           {l.label}
                         </Link>
+                      ) : l.href ? (
+                        <a
+                          href={l.href}
+                          {...(l.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
+                          className={`${linkClass} transition-colors hover:text-cream`}
+                        >
+                          {l.label}
+                        </a>
                       ) : (
                         <span className={linkClass}>{l.label}</span>
                       )}
@@ -75,13 +86,20 @@ export default function Footer() {
         <div className="mt-[56px] flex flex-col gap-3 border-line-dark md:flex-row md:items-center md:justify-between md:border-t md:pt-[30px]">
           <p className="text-[10px] text-cream/50 md:text-[8px]">© 2026 Peculiar Generation Church. All rights reserved.</p>
           <ul className="flex gap-7 md:gap-6">
-            {socials.map((s) => (
-              <li key={s}>
-                <a href="#top" className="text-[10px] text-cream/50 transition-colors hover:text-cream md:text-[8px]">
-                  {s}
-                </a>
-              </li>
-            ))}
+            {socials
+              .filter((s) => s.href)
+              .map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[10px] text-cream/50 transition-colors hover:text-cream md:text-[8px]"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
           </ul>
         </div>
       </Container>

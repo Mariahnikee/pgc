@@ -73,14 +73,16 @@ export function FormCard({
   heading,
   intro,
   className = 'md:pt-[46px]',
+  busy = false,
   children,
 }: {
-  onSubmit: (e: FormEvent) => void
+  onSubmit: (e: FormEvent<HTMLFormElement>) => void
   button: ReactNode
   status?: ReactNode
   heading?: string
   intro?: string
   className?: string
+  busy?: boolean
   children: ReactNode
 }) {
   return (
@@ -98,15 +100,14 @@ export function FormCard({
       <div className="mt-[30px] flex flex-col items-end gap-3 md:mt-[46px]">
         <button
           type="submit"
-          className="rounded-[2px] bg-[#1c1a17] px-[10px] py-[7px] text-[7px] font-semibold text-cream transition-colors hover:bg-black md:px-[17px] md:py-[10px] md:text-[11px]"
+          disabled={busy}
+          className="rounded-[2px] bg-[#1c1a17] px-[10px] py-[7px] text-[7px] font-semibold text-cream transition-colors hover:bg-black disabled:opacity-60 md:px-[17px] md:py-[10px] md:text-[11px]"
         >
           {button}
         </button>
-        {status && (
-          <p role="status" className="max-w-[300px] text-right text-[9px] leading-[1.6] text-muted-light md:text-[10px]">
-            {status}
-          </p>
-        )}
+        <p role="status" className="max-w-[320px] text-right text-[9px] leading-[1.6] text-muted-light empty:hidden md:text-[10px]">
+          {status}
+        </p>
       </div>
     </form>
   )
