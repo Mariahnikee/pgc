@@ -1,13 +1,13 @@
+import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import SplitIntro from '../components/SplitIntro'
 import GroupCard, { groupPhotos } from '../components/GroupCard'
 import { Container, Eyebrow, SectionHeading } from '../components/ui'
+import { serveTeams } from '../content/site'
 
-// TODO(PGC): the design repeats two sample teams with lorem-ipsum intro copy. Replace with the real serve teams,
-// their photos and descriptions once PGC provides them.
-const sampleTeams = [
+const connectGroups = [
   {
-    title: 'Ushers',
+    title: "Sistah's Connect",
     body: 'A space for the women of PGC to grow in faith, sisterhood and purpose together.',
     photo: groupPhotos.sistahs,
   },
@@ -17,48 +17,68 @@ const sampleTeams = [
     photo: groupPhotos.brotherhood,
   },
 ]
-const teams = Array.from({ length: 5 }, () => sampleTeams).flat()
+
+const contactAbout = (subject: string) => `/contact?subject=${encodeURIComponent(subject)}#contact-form`
 
 export default function GetInvolved() {
   return (
     <>
       <PageHero src="/images/about-hero-flags.jpg" alt="PGC flags outside the church" imageClass="object-[50%_35%]" />
 
-      <SplitIntro
-        eyebrow="Serve with us"
-        heading="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed feugiat ultrices euismod."
-      >
+      <SplitIntro eyebrow="Serve with us" heading="Put your gifts to work.">
+        <p>There are different ways to contribute while growing. Start with the area that feels right for you.</p>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed feugiat ultrices euismod. Praesent ornare purus vel
-          lorem porta, aliquam venenatis enim sodales. Ut finibus id turpis ac pretium.
-        </p>
-        <p>
-          Phasellus ut vulputate sapien, ut luctus nisl. Suspendisse sagittis leo nulla, eu pulvinar odio aliquet eu.
-          Phasellus a molestie nulla. Integer viverra lobortis semper. Suspendisse vel eros semper, molestie eros in,
-          volutpat justo. Ut est tortor, auctor at varius sed, tincidunt finibus leo. Lorem ipsum dolor sit amet,
-          consectetur adipiscing elit. Fusce mattis quam metus, sit amet mattis massa sollicitudin ut. Proin sed purus sit
-          amet enim gravida dapibus. Pellentesque accumsan erat et metus venenatis fermentum. Nulla et urna, fringilla
-          vitae pellentesque eu, dictum non justo. Aliquam augue est, feugiat ac egestas et, porttitor vitae elit.
+          Join a serve team to support the life and mission of PGC with your gifts, or find friendship and support beyond
+          Sunday through one of our connect groups.
         </p>
       </SplitIntro>
 
-      <section className="pt-[72px] pb-[96px] md:pt-[180px] md:pb-[130px]">
+      <section className="pt-[72px] md:pt-[150px]">
         <Container>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-0">
             <div>
-              <Eyebrow className="md:text-cream/60">Get involved</Eyebrow>
+              <Eyebrow className="md:text-cream/60">Connect groups</Eyebrow>
               <SectionHeading>Find your people.</SectionHeading>
             </div>
             <p className="max-w-[255px] text-[10px] leading-[1.6] text-muted-dark md:mb-1">
-              Connect groups meet you where you are — real conversations, real accountability.
+              Small groups. Real conversations. Build friendships, grow in faith, and find support beyond Sunday.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-[24px] md:mt-[47px] md:grid-cols-2 md:gap-x-[18px] md:gap-y-[92px]">
-            {teams.map((t, i) => (
-              <GroupCard key={i} {...t} tag="Serve" cta="Join Team" href="/contact" />
+          <div className="mt-10 grid grid-cols-1 gap-[24px] md:mt-[47px] md:grid-cols-2 md:gap-[18px]">
+            {connectGroups.map((g) => (
+              <GroupCard key={g.title} {...g} tag="Connect group" cta="Join the Group" href={contactAbout(`Joining ${g.title}`)} />
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section id="serve-teams" className="pt-[88px] pb-[96px] md:pt-[130px] md:pb-[130px]">
+        <Container>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-0">
+            <div>
+              <Eyebrow className="md:text-cream/60">Serve teams</Eyebrow>
+              <SectionHeading>Find your team.</SectionHeading>
+            </div>
+            <p className="max-w-[255px] text-[10px] leading-[1.6] text-muted-dark md:mb-1">
+              Willing to serve at PGC? Tell us which team you’re interested in, and we’ll proceed from there.
+            </p>
+          </div>
+
+          <ul className="mt-10 grid grid-cols-1 border-t border-l border-line-dark sm:grid-cols-2 md:mt-[47px] md:grid-cols-3">
+            {serveTeams.map((t) => (
+              <li key={t.name} className="flex flex-col border-r border-b border-line-dark px-6 pt-[26px] pb-[24px]">
+                <h3 className="font-serif text-[18px] leading-tight text-cream md:text-[17px]">{t.name}</h3>
+                <p className="mt-3 text-[11px] leading-[1.7] text-cream/50 md:text-[10px]">{t.description}</p>
+                <Link
+                  to={contactAbout(`Serving: ${t.name}`)}
+                  className="mt-auto self-start pt-5 text-[9px] font-semibold text-cream transition-colors hover:text-peach"
+                >
+                  Join Team →
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
     </>

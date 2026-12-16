@@ -58,7 +58,7 @@ export default function GetInvolved() {
           <CardBody>
             Join hospitality, media, worship, or outreach to support the life and mission of PGC with your gifts.
           </CardBody>
-          <Link to="/get-involved" className={arrowLink}>
+          <Link to="/get-involved#serve-teams" className={arrowLink}>
             Explore Serving Opportunities →
           </Link>
         </article>

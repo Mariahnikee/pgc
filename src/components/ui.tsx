@@ -45,15 +45,17 @@ export function Button({
   variant = 'peach',
   href,
   type = 'button',
+  disabled = false,
   className = '',
 }: {
   children: ReactNode
   variant?: ButtonVariant
   href?: string
   type?: 'button' | 'submit'
+  disabled?: boolean
   className?: string
 }) {
-  const classes = `inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-[11px] font-medium transition-colors ${buttonVariants[variant]} ${className}`
+  const classes = `inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-[11px] font-medium transition-colors disabled:opacity-60 ${buttonVariants[variant]} ${className}`
   if (href?.startsWith('/')) {
     return (
       <Link to={href} className={classes}>
@@ -70,7 +72,7 @@ export function Button({
     )
   }
   return (
-    <button type={type} className={classes}>
+    <button type={type} disabled={disabled} className={classes}>
       {children}
     </button>
   )
